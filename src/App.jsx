@@ -56,17 +56,26 @@ function Pill({ children }) {
   return <span className="pill">{children}</span>;
 }
 
-function Button({ as = "button", className = "", href, onClick, children, variant = "primary" }) {
+function Button({
+  as = "button",
+  type = "button",
+  className = "",
+  href,
+  onClick,
+  children,
+  variant = "primary",
+  ...rest
+}) {
   const cls = `btn btn--${variant} ${className}`.trim();
   if (as === "a") {
     return (
-      <a className={cls} href={href} onClick={onClick}>
+      <a className={cls} href={href} onClick={onClick} {...rest}>
         {children}
       </a>
     );
   }
   return (
-    <button className={cls} onClick={onClick} type="button">
+    <button className={cls} onClick={onClick} type={type} {...rest}>
       {children}
     </button>
   );
@@ -850,7 +859,7 @@ function DemoForm() {
                 />
               </label>
 
-              <Button className="form__submit" variant="primary">
+              <Button className="form__submit" variant="primary" type="submit">
                 {status === "sent" ? "Submitted — we’ll follow up" : "Request a demo"} <ArrowRight />
               </Button>
               <p className="tiny muted">No spam. We’ll reply with a short pilot proposal and timeline.</p>
